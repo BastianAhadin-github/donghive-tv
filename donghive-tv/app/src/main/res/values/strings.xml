@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">DongHive TV</string>
+    <string name="search">Cari</string>
+    <string name="loading">Memuat...</string>
+    <string name="error_loading">Gagal memuat data</string>
+    <string name="episodes">Episode</string>
+    <string name="play">Putar</string>
+    <string name="select_server">Pilih Server</string>
+    <string name="no_stream">Tidak ada stream yang bisa diputar. Membuka embed...</string>
+    <string name="source">Sumber</string>
+</resources>
