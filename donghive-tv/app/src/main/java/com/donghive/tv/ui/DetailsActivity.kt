@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
 import com.donghive.tv.R
 import com.donghive.tv.data.Anime
 import com.donghive.tv.data.AnimeDetail
@@ -47,7 +46,8 @@ class DetailsActivity : FragmentActivity() {
         if (a == null) { finish(); return }
         title.text = a.title
         meta.text = listOf(a.type, a.episode, a.source).filter { it.isNotBlank() }.joinToString(" ? ")
-        if (a.poster.isNotBlank()) Glide.with(this).load(a.poster).into(poster)
+        val refA = Repo.sources.firstOrNull { it.id == sourceId }?.baseUrl.orEmpty()
+        if (a.poster.isNotBlank()) ImageLoader.load(poster, a.poster, refA)
 
         loadDetail(a.url)
     }
@@ -78,7 +78,8 @@ class DetailsActivity : FragmentActivity() {
         metaParts += d.source
         meta.text = metaParts.filter { it.isNotBlank() }.joinToString(" ? ")
         synopsis.text = d.synopsis.ifBlank { "Tidak ada sinopsis." }
-        if (d.poster.isNotBlank()) Glide.with(this).load(d.poster).into(poster)
+        val refD = Repo.sources.firstOrNull { it.id == sourceId }?.baseUrl.orEmpty()
+        if (d.poster.isNotBlank()) ImageLoader.load(poster, d.poster, refD)
         renderEpisodes(d.episodes)
     }
 

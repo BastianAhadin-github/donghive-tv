@@ -4,9 +4,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.leanback.widget.ImageCardView
 import androidx.leanback.widget.Presenter
-import com.bumptech.glide.Glide
 import com.donghive.tv.R
 import com.donghive.tv.data.Anime
+import com.donghive.tv.data.Repo
 
 class CardPresenter : Presenter() {
     override fun onCreateViewHolder(parent: ViewGroup): ViewHolder {
@@ -25,10 +25,8 @@ class CardPresenter : Presenter() {
         card.contentText = listOf(anime.episode, anime.source).filter { it.isNotBlank() }.joinToString(" ? ")
         card.mainImageView?.let { imageView ->
             if (anime.poster.isNotBlank()) {
-                Glide.with(card.context)
-                    .load(anime.poster)
-                    .centerCrop()
-                    .into(imageView)
+                val referer = Repo.sources.firstOrNull { it.label == anime.source }?.baseUrl.orEmpty()
+                ImageLoader.load(imageView, anime.poster, referer)
             } else {
                 card.mainImage = null
             }
@@ -38,6 +36,6 @@ class CardPresenter : Presenter() {
     override fun onUnbindViewHolder(viewHolder: Presenter.ViewHolder) {
         val card = viewHolder.view as ImageCardView
         card.mainImage = null
-        card.mainImageView?.let { Glide.with(card.context).clear(it) }
+        card.mainImageView?.let { ImageLoader.clear(it) }
     }
 }
