@@ -18,24 +18,26 @@ class CardPresenter : Presenter() {
         return ViewHolder(card)
     }
 
-    override fun onBindViewHolder(viewHolder: ViewHolder, item: Any) {
-        val anime = item as Anime
+    override fun onBindViewHolder(viewHolder: Presenter.ViewHolder, item: Any?) {
+        val anime = item as? Anime ?: return
         val card = viewHolder.view as ImageCardView
         card.titleText = anime.title
         card.contentText = listOf(anime.episode, anime.source).filter { it.isNotBlank() }.joinToString(" ? ")
-        if (anime.poster.isNotBlank()) {
-            Glide.with(card.context)
-                .load(anime.poster)
-                .centerCrop()
-                .into(card.mainImageView)
-        } else {
-            card.mainImage = null
+        card.mainImageView?.let { imageView ->
+            if (anime.poster.isNotBlank()) {
+                Glide.with(card.context)
+                    .load(anime.poster)
+                    .centerCrop()
+                    .into(imageView)
+            } else {
+                card.mainImage = null
+            }
         }
     }
 
-    override fun onUnbindViewHolder(viewHolder: ViewHolder) {
+    override fun onUnbindViewHolder(viewHolder: Presenter.ViewHolder) {
         val card = viewHolder.view as ImageCardView
         card.mainImage = null
-        Glide.with(card.context).clear(card.mainImageView)
+        card.mainImageView?.let { Glide.with(card.context).clear(it) }
     }
 }

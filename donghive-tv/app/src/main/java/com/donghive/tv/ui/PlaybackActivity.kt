@@ -178,7 +178,7 @@ class PlaybackActivity : FragmentActivity() {
         startActivity(i)
     }
 
-    override fun onDispatchKeyEvent(event: KeyEvent): Boolean {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         // Let D-pad center/media play-pause work naturally; map menu to toggle server spinner
         if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (serverSpinner.visibility == View.VISIBLE) {
@@ -186,7 +186,7 @@ class PlaybackActivity : FragmentActivity() {
                 return true
             }
         }
-        return super.onDispatchKeyEvent(event)
+        return super.dispatchKeyEvent(event)
     }
 
     private fun releasePlayer() {
