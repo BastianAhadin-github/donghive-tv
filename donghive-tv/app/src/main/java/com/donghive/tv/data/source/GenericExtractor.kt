@@ -32,7 +32,7 @@ object GenericExtractor {
             val label = opt.text().trim()
             val decoded = decodeMaybeBase64(v)
             val u = if (decoded.contains("<iframe", true)) {
-                Jsoup.parse(decoded).selectFirst("iframe")?.attr("abs:src")
+                Jsoup.parse(decoded).selectFirst("iframe")?.attr("abs:src") ?: ""
             } else decoded
             if (u.startsWith("http") || u.startsWith("//")) add(u, server = label.ifBlank { hostName(u) }, isEmbed = true)
         }
@@ -42,7 +42,7 @@ object GenericExtractor {
             val v = el.attr("data-video").ifBlank { el.attr("data-src") }.ifBlank { el.attr("data-embed") }
             val label = el.text().trim().ifBlank { el.attr("data-server") }
             val dec = decodeMaybeBase64(v)
-            val u = if (dec.contains("<iframe")) Jsoup.parse(dec).selectFirst("iframe")?.attr("abs:src") else dec
+            val u = if (dec.contains("<iframe")) Jsoup.parse(dec).selectFirst("iframe")?.attr("abs:src") ?: "" else dec
             if (u.startsWith("http") || u.startsWith("//")) add(u, server = label.ifBlank { hostName(u) }, isEmbed = true)
         }
 
@@ -240,5 +240,4 @@ object GenericExtractor {
             p.replace("\\", "")
         } catch (_: Exception) { html }
     }
-}
 }
